@@ -31,19 +31,17 @@ module _ {C : Category ℓC ℓC'} (Pᴰ : StructureOver C ℓCᴰ ℓCᴰ') whe
   open Category
   open StructureOver
   StructureOver→Catᴰ : Categoryᴰ C ℓCᴰ ℓCᴰ'
-  StructureOver→Catᴰ = record
-    { ob[_] = Pᴰ .ob[_]
-    ; Hom[_][_,_] = Pᴰ .Hom[_][_,_]
-    ; idᴰ = Pᴰ .idᴰ
-    ; _⋆ᴰ_ = Pᴰ ._⋆ᴰ_
-    ; ⋆IdLᴰ = λ _ →
-      isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆IdL _) i)})) _ _
-    ; ⋆IdRᴰ = λ _ →
-      isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆IdR _) i)})) _ _
-    ; ⋆Assocᴰ = λ _ _ _ →
-      isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆Assoc _ _ _) i)})) _ _
-    ; isSetHomᴰ = isProp→isSet (Pᴰ .isPropHomᴰ)
-    }
+  StructureOver→Catᴰ .Categoryᴰ.ob[_] = Pᴰ .ob[_]
+  StructureOver→Catᴰ .Categoryᴰ.Hom[_][_,_] = Pᴰ .Hom[_][_,_]
+  StructureOver→Catᴰ .Categoryᴰ.idᴰ = Pᴰ .idᴰ
+  StructureOver→Catᴰ .Categoryᴰ._⋆ᴰ_ = Pᴰ ._⋆ᴰ_
+  StructureOver→Catᴰ .Categoryᴰ.⋆IdLᴰ =
+    λ _ →  isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆IdL _) i)})) _ _
+  StructureOver→Catᴰ .Categoryᴰ.⋆IdRᴰ =
+    λ _ →  isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆IdR _) i)})) _ _
+  StructureOver→Catᴰ .Categoryᴰ.⋆Assocᴰ =
+    λ _ _ _ →  isProp→PathP ((λ i → Pᴰ .isPropHomᴰ {f = ((C .⋆Assoc _ _ _) i)})) _ _
+  StructureOver→Catᴰ .Categoryᴰ.isSetHomᴰ = isProp→isSet (Pᴰ .isPropHomᴰ)
 
   hasPropHomsStructureOver : hasPropHoms StructureOver→Catᴰ
   hasPropHomsStructureOver _ _ _ = Pᴰ .isPropHomᴰ
