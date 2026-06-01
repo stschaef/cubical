@@ -21,11 +21,16 @@ record Cocone ℓ {ℓd ℓv ℓe} {I : Graph ℓv ℓe} (F : Diag ℓd I) (X : 
     leg : ∀ (j : Node I) → F $g j → X
     com : ∀ {j k} (f : Edge I j k) → leg k ∘ F <$g> f ≡ leg j
 
-  postcomp : ∀ {ℓ'} {Y : Type ℓ'} → (X → Y) → Cocone ℓ' F Y
-  leg (postcomp h) j = h ∘ leg j
-  com (postcomp h) f = cong (h ∘_) (com f)
-
 open Cocone public
+
+-- `postcomp` was a method of `Cocone` defined by copatterns producing another
+-- `Cocone`; mikan rejects record methods that build the same record by copattern
+-- inside the record body, so it is lifted to a top-level definition (which is how
+-- every use site already calls it, via `open Cocone public`).
+postcomp : ∀ {ℓ ℓd ℓv ℓe} {I : Graph ℓv ℓe} {F : Diag ℓd I} {X : Type ℓ} {ℓ'} {Y : Type ℓ'}
+         → Cocone ℓ F X → (X → Y) → Cocone ℓ' F Y
+postcomp C h .leg j = h ∘ C .leg j
+postcomp C h .com f = cong (h ∘_) (C .com f)
 
 
 -- Σ (Type ℓ) (Cocone ℓ F) forms a category:

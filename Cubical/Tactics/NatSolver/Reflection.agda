@@ -11,7 +11,7 @@ module Cubical.Tactics.NatSolver.Reflection where
 open import Cubical.Foundations.Prelude hiding (Type)
 open import Cubical.Functions.Logic
 
-open import Agda.Builtin.Reflection hiding (Type)
+open import Agda.Builtin.Reflection hiding (Type')
 open import Agda.Builtin.String
 
 open import Cubical.Reflection.Base

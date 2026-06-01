@@ -73,8 +73,11 @@ module _ {G : Graph ℓv ℓe} where
     Path→PathWithLen (pcons e P) = suc (Path→PathWithLen P .fst) , _ , e , Path→PathWithLen P .snd
 
     PathWithLen→Path : ∀ {v w} → Σ[ n ∈ ℕ ] PathWithLen n v w → Path G v w
-    PathWithLen→Path (0 , q) = subst (Path G _) (q .lower) pnil
-    PathWithLen→Path (suc n , _ , e , pwl) = pcons e (PathWithLen→Path (n , pwl))
+    PathWithLen→Path (n , p) = go n p
+      where
+      go : ∀ {v w} (n : ℕ) → PathWithLen n v w → Path G v w
+      go 0 q = subst (Path G _) (q .lower) pnil
+      go (suc n) (_ , e , pwl) = pcons e (go n pwl)
 
     Path→PWL→Path : ∀ {v w} P → PathWithLen→Path {v} {w} (Path→PathWithLen P) ≡ P
     Path→PWL→Path {v} pnil = substRefl {B = Path G v} pnil
